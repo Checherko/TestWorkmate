@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  report_app:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../data:/data:ro
+    command: ["--files", "/data/file1.csv", "--report", "average-rating"]
